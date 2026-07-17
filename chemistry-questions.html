@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Chemistry Grade 11 Quiz</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --secondary-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --neutral: #6b7280;
+            --neutral-dark: #4b5563;
+            --background: #f0f9ff;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+nav a {
+position: relative;
+  text-decoration: none;
+  color: #333;
+  padding: 10px 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+    }
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 50%;
+  bottom: 0;
+  background-color: #2d6a4f; 
+  transition: width 0.3s ease, left 0.3s ease;
+  border-radius: 2px;
+}
+    nav a:hover {
+      color: #2d6a4f;
+    }
+    nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+        .quiz-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .quiz-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            height: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: white;
+            border-radius: 1rem;
+            width: 10%;
+            transition: width 0.5s ease;
+        }
+
+        .timer-container {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .score-display {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+        }
+
+        .quiz-body {
+            padding: 2rem;
+        }
+
+        .question {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            background-color: #f3f4f6;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background-color: #e5e7eb;
+        }
+
+        .option.correct {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: var(--secondary);
+            animation: pulse-green 1s;
+        }
+
+        .option.incorrect {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+            animation: pulse-red 1s;
+        }
+
+        .option-letter {
+            background-color: var(--neutral);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            flex-grow: 1;
+        }
+
+        .explanation {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.25rem;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .explanation-text {
+            line-height: 1.5;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--neutral);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--neutral-dark);
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .results-message {
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti-fall 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (min-width: 640px) {
+            .options-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="score-display">Score: <span id="score">0</span></div>
+            <h1 class="quiz-title">Ethiopian Chemistry Grade 11</h1>
+            <p class="quiz-subtitle">Test your knowledge with these multiple-choice questions</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="timer-container">
+                <span id="timer">30</span>
+            </div>
+        </div>
+
+        <div class="quiz-body">
+            <div id="question-container">
+                <h2 class="question" id="question-text">Loading question...</h2>
+                <div class="options-container" id="options-container">
+                    <!-- Options will be inserted here -->
+                </div>
+                <div class="explanation" id="explanation">
+                    <h3 class="explanation-title">Explanation:</h3>
+                    <p class="explanation-text" id="explanation-text"></p>
+                </div>
+            </div>
+
+            <div class="results-container" id="results-container">
+                <h2 class="results-title">Quiz Completed!</h2>
+                <div class="results-score">
+                    <span id="final-score">0</span>/10
+                </div>
+                <p class="results-message" id="results-message"></p>
+                <button class="btn btn-primary" id="restart-btn">Restart Quiz</button>
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <button class="btn btn-secondary" id="prev-btn">Previous</button>
+            <button class="btn btn-primary" id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Quiz data
+            const quizData = [
+                {
+                    question: "Which of the following is NOT a state of matter?",
+                    options: ["Solid", "Liquid", "Gas", "Energy"],
+                    correctAnswer: 3,
+                    explanation: "The three states of matter are solid, liquid, and gas. Energy is a form of power, not a state of matter. Matter is anything that has mass and occupies space."
+                },
+                {
+                    question: "What is the pH of a neutral solution at 25°C?",
+                    options: ["0", "7", "14", "1"],
+                    correctAnswer: 1,
+                    explanation: "A neutral solution has a pH of 7 at 25°C. Solutions with pH less than 7 are acidic, and solutions with pH greater than 7 are basic or alkaline."
+                },
+                {
+                    question: "Which of the following elements has the highest electronegativity?",
+                    options: ["Sodium", "Carbon", "Fluorine", "Oxygen"],
+                    correctAnswer: 2,
+                    explanation: "Fluorine has the highest electronegativity value (3.98 on the Pauling scale) of all elements. Electronegativity increases as you move up and to the right on the periodic table."
+                },
+                {
+                    question: "What is the IUPAC name for CH₃CH₂CH₂OH?",
+                    options: ["Propanol", "1-Propanol", "Propan-1-ol", "Propyl alcohol"],
+                    correctAnswer: 2,
+                    explanation: "The IUPAC name for CH₃CH₂CH₂OH is propan-1-ol (or 1-propanol). The '1' indicates that the hydroxyl group (-OH) is attached to the first carbon atom of the propane chain."
+                },
+                {
+                    question: "Which of the following is an example of a redox reaction?",
+                    options: ["NaOH + HCl → NaCl + H₂O", "2H₂ + O₂ → 2H₂O", "CaCO₃ → CaO + CO₂", "2NaCl → 2Na + Cl₂"],
+                    correctAnswer: 1,
+                    explanation: "2H₂ + O₂ → 2H₂O is a redox reaction. Hydrogen is oxidized (loses electrons) and oxygen is reduced (gains electrons). Redox reactions involve the transfer of electrons between species."
+                },
+                {
+                    question: "What is the hybridization of carbon in ethene (C₂H₄)?",
+                    options: ["sp", "sp²", "sp³", "sp³d"],
+                    correctAnswer: 1,
+                    explanation: "In ethene (C₂H₄), each carbon atom is sp² hybridized. This hybridization allows for the formation of a double bond between the carbon atoms, with one sigma bond and one pi bond."
+                },
+                {
+                    question: "Which of the following is a strong electrolyte?",
+                    options: ["C₆H₁₂O₆ (glucose)", "CH₃COOH (acetic acid)", "HCl (hydrochloric acid)", "NH₃ (ammonia)"],
+                    correctAnswer: 2,
+                    explanation: "HCl (hydrochloric acid) is a strong electrolyte because it completely dissociates into H⁺ and Cl⁻ ions in aqueous solution. Strong electrolytes conduct electricity well in solution."
+                },
+                {
+                    question: "What is the oxidation number of chromium in K₂Cr₂O₇?",
+                    options: ["+3", "+4", "+6", "+7"],
+                    correctAnswer: 2,
+                    explanation: "In K₂Cr₂O₇, the oxidation number of chromium is +6. This can be calculated by knowing that K has +1, O has -2, and the overall charge of the compound is 0."
+                },
+                {
+                    question: "Which of the following is an example of a homogeneous mixture?",
+                    options: ["Soil", "Salt water", "Oil and water", "Sand and water"],
+                    correctAnswer: 1,
+                    explanation: "Salt water is a homogeneous mixture because the salt is completely dissolved in water, creating a uniform composition throughout. Homogeneous mixtures have the same properties throughout."
+                },
+                {
+                    question: "What is the main product when ethanol reacts with sodium metal?",
+                    options: ["Sodium ethanoate", "Sodium ethoxide", "Ethane", "Hydrogen gas"],
+                    correctAnswer: 1,
+                    explanation: "When ethanol (CH₃CH₂OH) reacts with sodium metal, the main products are sodium ethoxide (CH₃CH₂ONa) and hydrogen gas. This is a typical reaction of alcohols with active metals."
+                }
+            ];
+
+            // Variables
+            let currentQuestion = 0;
+            let score = 0;
+            let timer;
+            let timeLeft = 30;
+            let answered = false;
+            let answeredQuestions = new Array(quizData.length).fill(false);
+
+            // DOM Elements
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const explanation = document.getElementById('explanation');
+            const explanationText = document.getElementById('explanation-text');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const timerElement = document.getElementById('timer');
+            const scoreElement = document.getElementById('score');
+            const questionContainer = document.getElementById('question-container');
+            const resultsContainer = document.getElementById('results-container');
+            const finalScore = document.getElementById('final-score');
+            const resultsMessage = document.getElementById('results-message');
+            const restartBtn = document.getElementById('restart-btn');
+
+            // Initialize quiz
+            function initQuiz() {
+                loadQuestion(currentQuestion);
+                updateProgressBar();
+                prevBtn.addEventListener('click', goToPreviousQuestion);
+                nextBtn.addEventListener('click', goToNextQuestion);
+                restartBtn.addEventListener('click', restartQuiz);
+            }
+
+            // Load question
+            function loadQuestion(index) {
+                clearInterval(timer);
+                answered = answeredQuestions[index];
+                
+                // Reset timer if question hasn't been answered
+                if (!answered) {
+                    timeLeft = 30;
+                    startTimer();
+                } else {
+                    timerElement.textContent = "—";
+                }
+                
+                const question = quizData[index];
+                questionText.textContent = `${index + 1}. ${question.question}`;
+                
+                optionsContainer.innerHTML = '';
+                
+                const letters = ['A', 'B', 'C', 'D'];
+                question.options.forEach((option, i) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.classList.add('option');
+                    
+                    // If question was already answered, show the correct/incorrect styling
+                    if (answered) {
+                        if (i === question.correctAnswer) {
+                            optionElement.classList.add('correct');
+                        } else if (answeredQuestions[index] === i + 1) {
+                            optionElement.classList.add('incorrect');
+                        }
+                    }
+                    
+                    optionElement.innerHTML = `
+                        <div class="option-letter">${letters[i]}</div>
+                        <div class="option-text">${option}</div>
+                    `;
+                    
+                    if (!answered) {
+                        optionElement.addEventListener('click', () => selectOption(i));
+                    }
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // Show explanation if question was already answered
+                if (answered) {
+                    explanation.style.display = 'block';
+                    explanationText.textContent = question.explanation;
+                } else {
+                    explanation.style.display = 'none';
+                }
+                
+                // Update button states
+                prevBtn.disabled = index === 0;
+                prevBtn.classList.toggle('btn-disabled', index === 0);
+                
+                if (index === quizData.length - 1) {
+                    nextBtn.textContent = 'Finish';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+                
+                updateProgressBar();
+            }
+
+            // Select option
+            function selectOption(selectedIndex) {
+                if (answered) return;
+                
+                clearInterval(timer);
+                answered = true;
+                answeredQuestions[currentQuestion] = selectedIndex + 1;
+                
+                const correctIndex = quizData[currentQuestion].correctAnswer;
+                const options = optionsContainer.querySelectorAll('.option');
+                
+                // Mark correct and incorrect options
+                options[correctIndex].classList.add('correct');
+                
+                if (selectedIndex !== correctIndex) {
+                    options[selectedIndex].classList.add('incorrect');
+                } else {
+                    score++;
+                    scoreElement.textContent = score;
+                    createConfetti();
+                }
+                
+                // Show explanation
+                explanation.style.display = 'block';
+                explanationText.textContent = quizData[currentQuestion].explanation;
+                
+                // Auto-advance to next question after 3 seconds if not the last question
+                if (currentQuestion < quizData.length - 1) {
+                    setTimeout(() => {
+                        goToNextQuestion();
+                    }, 3000);
+                }
+            }
+
+            // Timer function
+            function startTimer() {
+                timerElement.textContent = timeLeft;
+                
+                timer = setInterval(() => {
+                    timeLeft--;
+                    timerElement.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        if (!answered) {
+                            // Time's up, show correct answer
+                            const correctIndex = quizData[currentQuestion].correctAnswer;
+                            const options = optionsContainer.querySelectorAll('.option');
+                            options[correctIndex].classList.add('correct');
+                            
+                            answered = true;
+                            answeredQuestions[currentQuestion] = 0; // 0 means timed out
+                            
+                            // Show explanation
+                            explanation.style.display = 'block';
+                            explanationText.textContent = quizData[currentQuestion].explanation;
+                            
+                            // Auto-advance to next question after 3 seconds if not the last question
+                            if (currentQuestion < quizData.length - 1) {
+                                setTimeout(() => {
+                                    goToNextQuestion();
+                                }, 3000);
+                            }
+                        }
+                    }
+                }, 1000);
+            }
+
+            // Go to previous question
+            function goToPreviousQuestion() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    loadQuestion(currentQuestion);
+                }
+            }
+
+            // Go to next question
+            function goToNextQuestion() {
+                if (currentQuestion < quizData.length - 1) {
+                    currentQuestion++;
+                    loadQuestion(currentQuestion);
+                } else {
+                    showResults();
+                }
+            }
+
+            // Update progress bar
+            function updateProgressBar() {
+                const progress = ((currentQuestion + 1) / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            // Show results
+            function showResults() {
+                questionContainer.style.display = 'none';
+                resultsContainer.style.display = 'block';
+                finalScore.textContent = score;
+                
+                // Generate message based on score
+                if (score === quizData.length) {
+                    resultsMessage.textContent = "Perfect! You're a chemistry genius!";
+                    createConfetti(50);
+                } else if (score >= quizData.length * 0.8) {
+                    resultsMessage.textContent = "Excellent work! You have a strong understanding of chemistry!";
+                    createConfetti(30);
+                } else if (score >= quizData.length * 0.6) {
+                    resultsMessage.textContent = "Good job! You're on the right track with your chemistry knowledge.";
+                    createConfetti(15);
+                } else if (score >= quizData.length * 0.4) {
+                    resultsMessage.textContent = "Not bad! With a bit more study, you'll improve your chemistry skills.";
+                } else {
+                    resultsMessage.textContent = "Keep studying! Chemistry takes practice and persistence.";
+                }
+                
+                // Hide navigation buttons
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            }
+
+            // Restart quiz
+            function restartQuiz() {
+                currentQuestion = 0;
+                score = 0;
+                answeredQuestions = new Array(quizData.length).fill(false);
+                scoreElement.textContent = score;
+                
+                questionContainer.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                prevBtn.style.display = 'block';
+                nextBtn.style.display = 'block';
+                
+                loadQuestion(currentQuestion);
+            }
+
+            // Create confetti effect
+            function createConfetti(count = 20) {
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+                
+                for (let i = 0; i < count; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+
+            // Start the quiz
+            initQuiz();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'94ead0975467e1d1',t:'MTc0OTc0NjY4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>

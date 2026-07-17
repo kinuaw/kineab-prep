@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PrepZone</title>
+  <link rel="stylesheet" type="text/css" href="choose.css">
+</head>
+<body>
+  <header>
+    <h1>PrepZone</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="about us.html">About us</a>
+    </nav>
+  </header>
+
+  <main>
+    <a id="flashcardsBtn" class="box" href="flashbiology1.htm">Flashcards</a>
+    <a id="questionsBtn" class="box">Choose</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const subject = params.get("subject");
+
+    if (subject) {
+      document.getElementById("flashcardsBtn").href = `flash${subject}1.html`;
+      document.getElementById("questionsBtn").href = `${subject}-questions.html`;
+    } else {
+      alert("No subject selected.");
+    }
+  </script>
+</body>
+</html>
